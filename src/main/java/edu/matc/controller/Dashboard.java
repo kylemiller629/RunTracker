@@ -32,6 +32,7 @@ public class Dashboard  extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
+        //check whether a user is logged in
         Integer userId = (Integer)req.getSession().getAttribute("userId");
 
         if (userId == null){
@@ -40,47 +41,51 @@ public class Dashboard  extends HttpServlet {
         }
 
 
+        // retrieve the user from db
         GenericDao<User> userDao = new GenericDao<>(User.class);
         User user = userDao.getById(userId);
 
+        // if user doesn't exist redirect to login
         if (user == null) {
             req.getSession().invalidate();
             resp.sendRedirect(req.getContextPath()+"/logIn");
             return;
         }
 
+        // pass user object to jsp
         req.setAttribute("user", user);
 
+        //retrieve zip code from index form
         String zipCode = req.getParameter("zipCode");
 
+        //retrieve api configs
         Properties locationProperties = (Properties)req.getServletContext().getAttribute("geonamesProperties");
 
         Properties weatherProperties = (Properties)req.getServletContext().getAttribute("weatherProperties");
 
-        LocationDao locationDao = new LocationDao(
-                locationProperties.getProperty("geonames.api.url"),
-                locationProperties.getProperty("geonames.username")
-        );
-
+        // create API DAO objects
+        LocationDao locationDao = new LocationDao(locationProperties.getProperty("geonames.api.url"), locationProperties.getProperty("geonames.username"));
         WeatherDao weatherDao = new WeatherDao(weatherProperties.getProperty("weather.api.url"));
 
+        // check whether a zip code was provided
         if (zipCode != null && !zipCode.trim().isEmpty()) {
             try {
                 Response locationResponse = locationDao.getLocation(zipCode);
 
                 if (locationResponse.getPostalCodes() != null && !locationResponse.getPostalCodes().isEmpty()) {
 
+                    //extract lat and long
                     PostalCodesItem location = locationResponse.getPostalCodes().get(0);
 
                     double latitude = location.getLat();
                     double longitude = location.getLng();
 
+                    // call open meteo through weatherdao
                     Weather weather = weatherDao.getWeather(latitude, longitude);
 
+                    // make weather available to the jsp
                     req.setAttribute("weather", weather);
                     req.setAttribute("location", location);
-
-
                 } else {
                     req.setAttribute("weatherError", "No location found for that ZIP code.");
                 }

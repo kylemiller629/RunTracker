@@ -41,7 +41,7 @@
                                     <div class="card-body text-center">
                                         <h6 class="text-muted">Duration</h6>
                                         <h2 class="fw-bold text-primary">${run.duration}</h2>
-                                        <small class="text-muted">seconds</small>
+                                        <small class="text-muted">minutes</small>
                                     </div>
                                 </div>
                             </div>

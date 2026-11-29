@@ -1,6 +1,5 @@
 package edu.matc.controller;
 
-import edu.matc.entity.GoalProgress;
 import edu.matc.entity.User;
 import edu.matc.persistence.GenericDao;
 
@@ -10,8 +9,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Controller for viewing a user's goals

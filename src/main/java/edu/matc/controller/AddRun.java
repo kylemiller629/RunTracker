@@ -25,10 +25,12 @@ public class AddRun extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         Integer userId = (Integer)request.getSession().getAttribute("userId");
+
         if (userId == null){
             response.sendRedirect(request.getContextPath()+"/logIn");
             return;
         }
+
         String runDate = request.getParameter("runDate");
         String distance = request.getParameter("distance");
         String duration = request.getParameter("duration");
