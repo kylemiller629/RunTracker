@@ -44,9 +44,7 @@ public class UserTest {
     void getGoalProgressList() {
         User user = new User("Test", "User", "testUser");
 
-        Goal goal = new Goal("Weekly Distance", 20.0,
-                LocalDate.of(2026, 10, 12),
-                LocalDate.of(2026, 10, 18));
+        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18));
 
         user.addGoal(goal);
 
@@ -64,5 +62,8 @@ public class UserTest {
         List<GoalProgress> actual = user.getGoalProgressList();
 
         assertEquals(1, actual.size());
+        assertEquals(goal, actual.get(0).getGoal());
+        assertEquals(10.0, actual.get(0).getProgress());
+        assertEquals(50.0, actual.get(0).getPercentage());
     }
 }
