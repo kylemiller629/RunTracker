@@ -21,6 +21,7 @@ public class DeleteGoal extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        //authentication
         Integer userId = (Integer) request.getSession().getAttribute("userId");
 
         if (userId == null) {
@@ -28,6 +29,7 @@ public class DeleteGoal extends HttpServlet {
             return;
         }
 
+        //retrieving the goal id
         int id;
 
         try {
@@ -37,6 +39,7 @@ public class DeleteGoal extends HttpServlet {
             return;
         }
 
+        //retrieve the goal and check ownership
         GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
         Goal goal = goalDao.getById(id);
 
@@ -45,8 +48,10 @@ public class DeleteGoal extends HttpServlet {
             return;
         }
 
+        //delete goal
         goalDao.delete(goal);
 
+        //redirect to viewGoals servlet
         response.sendRedirect(request.getContextPath() + "/viewGoals");
     }
 }

@@ -1,10 +1,12 @@
 package edu.matc.persistence;
 import edu.matc.entity.Goal;
+import edu.matc.entity.GoalProgress;
 import edu.matc.entity.Run;
 import edu.matc.entity.User;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -42,6 +44,25 @@ public class UserTest {
     void getGoalProgressList() {
         User user = new User("Test", "User", "testUser");
 
-        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18));
+        Goal goal = new Goal("Weekly Distance", 20.0,
+                LocalDate.of(2026, 10, 12),
+                LocalDate.of(2026, 10, 18));
+
+        user.addGoal(goal);
+
+        Run run1 = new Run();
+        run1.setDistance(5.0);
+        run1.setRunDate(LocalDate.of(2026, 10, 13));
+
+        Run run2 = new Run();
+        run2.setDistance(5.0);
+        run2.setRunDate(LocalDate.of(2026, 10, 15));
+
+        user.addRun(run1);
+        user.addRun(run2);
+
+        List<GoalProgress> actual = user.getGoalProgressList();
+
+        assertEquals(1, actual.size());
     }
 }

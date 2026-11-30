@@ -22,6 +22,7 @@ public class EditGoal  extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        //get stored userId session from Auth
         Integer userId = (Integer) request.getSession().getAttribute("userId");
 
         if (userId == null) {
@@ -29,6 +30,7 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve the goal ID when user clicks edit
         int id;
 
         try {
@@ -38,14 +40,17 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve the goal
         GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
         Goal goal = goalDao.getById(id);
 
+        //verify ownership
         if (goal == null || goal.getUser() == null || goal.getUser().getId() != userId) {
             response.sendError(HttpServletResponse.SC_NOT_FOUND);
             return;
         }
 
+        //display information and forward to editgoal JSP
         request.setAttribute("goal", goal);
         request.getRequestDispatcher("/editGoal.jsp").forward(request, response);
     }
@@ -53,6 +58,7 @@ public class EditGoal  extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        //get stored userId session from Auth
         Integer userId = (Integer) request.getSession().getAttribute("userId");
 
         if (userId == null) {
@@ -60,6 +66,7 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve goal ID from submitted form
         int id;
 
         try {
@@ -69,6 +76,7 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve the goal
         GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
         Goal goal = goalDao.getById(id);
 
@@ -77,6 +85,7 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve the updated information
         String goalType = request.getParameter("goalType");
         String target =  request.getParameter("target");
         String startDate = request.getParameter("startDate");
@@ -84,10 +93,12 @@ public class EditGoal  extends HttpServlet {
 
         try {
 
+            //parse the updated values
             double targetValue = Double.parseDouble(target);
             LocalDate startDateValue = LocalDate.parse(startDate);
             LocalDate endDateValue = LocalDate.parse(endDate);
 
+            //validate the updated info
             if (goalType == null || goalType.trim().isEmpty()) {
 
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Please select a goal type.");
@@ -104,6 +115,7 @@ public class EditGoal  extends HttpServlet {
                 return;
             }
 
+            //update the Goal object
             goal.setGoalType(goalType);
             goal.setTarget(targetValue);
             goal.setStartDate(startDateValue);
@@ -115,8 +127,10 @@ public class EditGoal  extends HttpServlet {
             return;
         }
 
+        //persist changes
         goalDao.update(goal);
 
+        //redirect to ViewGoals servlet
         response.sendRedirect("viewGoals");
 
     }

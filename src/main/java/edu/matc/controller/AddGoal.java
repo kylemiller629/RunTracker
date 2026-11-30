@@ -30,20 +30,24 @@ public class AddGoal  extends HttpServlet {
             return;
         }
 
+        //retrieving the submitted info
         String goalType = request.getParameter("goalType");
         String target = request.getParameter("target");
         String startDate = request.getParameter("startDate");
         String endDate = request.getParameter("endDate");
 
+        //create goal object
         Goal goal = new Goal();
 
         try {
 
+            //Assigning the values
             goal.setGoalType(goalType);
             goal.setTarget(Double.parseDouble(target));
             goal.setStartDate(LocalDate.parse(startDate));
             goal.setEndDate(LocalDate.parse(endDate));
 
+            //validation
             if (goalType == null || goalType.trim().isEmpty()) {
                 response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Please select a goal type.");
                 return;
@@ -64,6 +68,7 @@ public class AddGoal  extends HttpServlet {
             return;
         }
 
+        //retrieve user with associated primary key
         GenericDao<User> userDao = new GenericDao<>(User.class);
         User user = userDao.getById(userId);
 
@@ -73,12 +78,14 @@ public class AddGoal  extends HttpServlet {
             return;
         }
 
+        //establishing relationship
         user.addGoal(goal);
 
+        //inserting the goal
         GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
-
         goalDao.insert(goal);
 
+        //redirect to viewGoals servlet
         response.sendRedirect("viewGoals");
     }
 }
