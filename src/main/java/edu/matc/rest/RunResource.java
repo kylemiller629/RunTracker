@@ -17,6 +17,6 @@ public class RunResource {
 
         List<Run> runs = dao.getAll();
 
-        return Response.status(200).entity(runs).build();
+        return Response.status(Response.Status.OK).entity(runs).build();
     }
 }
