@@ -45,12 +45,14 @@ public class Run {
      * @param distance distance of run
      * @param duration duration of run
      * @param notes notes about the run
+     * @param user user associated with the entity
      */
-    public Run(LocalDate runDate, double distance, int duration, String notes) {
+    public Run(LocalDate runDate, double distance, int duration, String notes, User user) {
         this.runDate = runDate;
         this.distance = distance;
         this.duration = duration;
         this.notes = notes;
+        this.user = user;
     }
 
     /**

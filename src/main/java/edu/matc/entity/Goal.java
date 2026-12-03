@@ -48,13 +48,15 @@ public class Goal {
      * @param target target goal
      * @param startDate start date
      * @param endDate end date
+     * @param user user associated with the entity
      */
-    public Goal(String goalType, double target, LocalDate startDate, LocalDate endDate) {
+    public Goal(String goalType, double target, LocalDate startDate, LocalDate endDate, User user) {
 
         this.goalType = goalType;
         this.target = target;
         this.startDate = startDate;
         this.endDate = endDate;
+        this.user = user;
     }
 
     /**
