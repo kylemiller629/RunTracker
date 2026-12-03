@@ -2,6 +2,7 @@
 package edu.matc.persistence;
 
 import edu.matc.entity.Run;
+import edu.matc.entity.User;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -15,12 +16,14 @@ public class RunTest {
      */
     @Test
     void calculatePace() {
+        User user = new User("Kyle", "M", "test");
 
         Run run = new Run(
                 LocalDate.of(2026, 11, 15),
                 3.0,
                 30,
-                "Morning run"
+                "Morning run",
+                user
         );
 
         String actual = run.getPace();
@@ -34,11 +37,13 @@ public class RunTest {
     @Test
     void calculatePaceWithZeroDistance() {
 
+        User user = new User("Kyle", "M", "test");
         Run run = new Run(
                 LocalDate.of(2026, 11, 15),
                 0.0,
                 30,
-                "Morning run"
+                "Morning run",
+                user
         );
 
         String actual = run.getPace();

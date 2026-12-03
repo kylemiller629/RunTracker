@@ -44,7 +44,7 @@ public class UserTest {
     void getGoalProgressList() {
         User user = new User("Test", "User", "testUser");
 
-        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18));
+        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18), user);
 
         user.addGoal(goal);
 

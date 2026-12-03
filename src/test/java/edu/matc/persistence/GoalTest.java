@@ -2,6 +2,7 @@ package edu.matc.persistence;
 
 import edu.matc.entity.Goal;
 import edu.matc.entity.Run;
+import edu.matc.entity.User;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -18,7 +19,8 @@ public class GoalTest {
     @Test
     void calculateProgress() {
 
-        Goal goal = new Goal("Weekly Distance", 15.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18));
+        User user = new User("Kyle", "Miller", "test");
+        Goal goal = new Goal("Weekly Distance", 15.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18), user);
 
         Run run1 = new Run();
         run1.setRunDate(LocalDate.of(2026, 10, 13));
@@ -42,7 +44,9 @@ public class GoalTest {
      */
     @Test
     void calculatePercentage() {
-        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18));
+
+        User user = new User("Kyle", "Miller", "test");
+        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18), user);
 
         Run run1 = new Run();
         run1.setRunDate(LocalDate.of(2026, 10, 13));

@@ -131,21 +131,28 @@ class GenericDaoTest {
     }
 
     /**
-     * Tests inserting and retrieving a goal using GenericDao
+     * Tests inserting and retrieving a goal associated with a user
      */
     @Test
     void insertGoalsSuccess() {
         GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
+        GenericDao<User> userDao = new GenericDao<>(User.class);
 
-        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12),LocalDate.of(2026, 10, 18));
+        User user = userDao.getById(1);
+        assertNotNull(user);
+
+        Goal goal = new Goal("Weekly Distance", 20.0, LocalDate.of(2026, 10, 12), LocalDate.of(2026, 10, 18), user);
 
         int id = goalDao.insert(goal);
 
         Goal insertedGoal = goalDao.getById(id);
+
         assertNotNull(insertedGoal);
         assertEquals("Weekly Distance", insertedGoal.getGoalType());
-
+        assertNotNull(insertedGoal.getUser());
+        assertEquals(user.getId(), insertedGoal.getUser().getId());
     }
+
 
     /**
      * Tests finding a user by username
@@ -211,9 +218,9 @@ class GenericDaoTest {
 
         User newUser = new User("Kyle", "Miller", "test");
 
-        Run run1 = new Run(LocalDate.of(2026, 9, 28), 3.1, 1440, "Easy Run");
+        Run run1 = new Run(LocalDate.of(2026, 9, 28), 3.1, 1440, "Easy Run", newUser);
 
-        Run run2 = new Run(LocalDate.of(2026, 9, 29), 5.0, 2250, "Morning Run");
+        Run run2 = new Run(LocalDate.of(2026, 9, 29), 5.0, 2250, "Morning Run", newUser);
 
         newUser.addRun(run1);
         newUser.addRun(run2);
@@ -234,14 +241,15 @@ class GenericDaoTest {
         GenericDao<User> userDao = new GenericDao<>(User.class);
         User newUser = new User("Kyle", "Miller", "test");
 
-        Goal goal1 = new Goal("Weekly Distance", 30.0, LocalDate.of(2026, 10, 5), LocalDate.of(2026, 10, 11));
-        Goal goal2 = new Goal("Monthly Distance", 120.0, LocalDate.of(2026, 10, 1), LocalDate.of(2026, 10, 31));
+        Goal goal1 = new Goal("Weekly Distance", 30.0, LocalDate.of(2026, 10, 5), LocalDate.of(2026, 10, 11), newUser);
+        Goal goal2 = new Goal("Monthly Distance", 120.0, LocalDate.of(2026, 10, 1), LocalDate.of(2026, 10, 31), newUser);
 
         newUser.addGoal(goal1);
         newUser.addGoal(goal2);
 
         int id = userDao.insert(newUser);
         User retrievedUser = userDao.getById(id);
+
         assertNotNull(retrievedUser);
         assertEquals(2, retrievedUser.getGoals().size());
     }
