@@ -1,5 +1,9 @@
 package edu.matc.controller;
 
+import edu.matc.entity.User;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -17,6 +21,8 @@ import java.io.IOException;
 @WebServlet("/home")
 public class Home extends HttpServlet {
 
+    private final Logger logger = LogManager.getLogger(this.getClass());
+
     /**
      * Handles GET requests to the home page.
      *
@@ -27,14 +33,19 @@ public class Home extends HttpServlet {
      */
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Integer userId = (Integer)req.getSession().getAttribute("userId");
 
-        if (userId != null) {
-            resp.sendRedirect(req.getContextPath()+"/dashboard");
+        logger.debug("Received GET request for home page");
+
+        User user = (User) req.getSession().getAttribute("user");
+
+        if (user != null) {
+            logger.debug("Authenticated user redirected to dashboard");
+            resp.sendRedirect(req.getContextPath() + "/dashboard");
             return;
         }
 
-        req.getRequestDispatcher("/index.jsp").forward(req, resp);
+        logger.debug("Unauthenticated user forwarded to index page");
 
+        req.getRequestDispatcher("/index.jsp").forward(req, resp);
     }
 }

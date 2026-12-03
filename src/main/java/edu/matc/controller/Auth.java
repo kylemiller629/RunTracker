@@ -112,11 +112,13 @@ public class Auth extends HttpServlet {
                     logger.debug("Existing user found" + userName);
                 }
 
+                req.getSession().setAttribute("user", user);
+
+                //temp retain
                 req.setAttribute("userName", userName);
                 req.getSession().setAttribute("userName", userName);
-
-
                 req.getSession().setAttribute("userId", user.getId());
+
             } catch (IOException e) {
                 logger.error("Error getting or validating the token: " + e.getMessage(), e);
                 RequestDispatcher dispatcher = req.getRequestDispatcher("/error.jsp");
