@@ -45,8 +45,8 @@ public class ViewRuns extends HttpServlet {
         // retrieve the search date from the form
         String searchDate = request.getParameter("searchDate");
 
-        // create a list to store the filtered runs
-        List<Run> filteredRuns = new ArrayList<>();
+        // declare a list to store the filtered runs
+        List<Run> filteredRuns;
 
         // check whether a search date was provided
         if (searchDate != null && !searchDate.isEmpty()) {
@@ -58,14 +58,8 @@ public class ViewRuns extends HttpServlet {
                 // convert the search date to a LocalDate
                 LocalDate date = LocalDate.parse(searchDate);
 
-                // loop through the user's runs
-                for (Run run : user.getRuns()) {
-
-                    // add runs that match the search date
-                    if (run.getRunDate().equals(date)) {
-                        filteredRuns.add(run);
-                    }
-                }
+                // retrieve runs that match the search date
+                filteredRuns = user.getRunsByDate(date);
 
             } catch (DateTimeParseException exception) {
 
@@ -79,7 +73,7 @@ public class ViewRuns extends HttpServlet {
         } else {
 
             // display all runs if no search date was provided
-            filteredRuns.addAll(user.getRuns());
+            filteredRuns = new ArrayList<>(user.getRuns());
         }
 
         // make the user and filtered runs available to the jsp

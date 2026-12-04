@@ -2,6 +2,7 @@ package edu.matc.entity;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -275,6 +276,29 @@ public class User {
 
         return null;
     }
+
+    /**
+     * Retrieves the user's runs that match the specified date.
+     *
+     * @param date the date to search for
+     * @return a list of runs matching the specified date
+     */
+    public List<Run> getRunsByDate(LocalDate date) {
+
+        List<Run> filteredRuns = new ArrayList<>();
+
+        // loop through the user's runs
+        for (Run run : runs) {
+
+            // add runs that match the search date
+            if (run.getRunDate().equals(date)) {
+                filteredRuns.add(run);
+            }
+        }
+
+        return filteredRuns;
+    }
+
 
 
     /**
