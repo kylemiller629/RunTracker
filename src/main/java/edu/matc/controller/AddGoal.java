@@ -3,6 +3,8 @@ package edu.matc.controller;
 import edu.matc.entity.User;
 import edu.matc.persistence.GenericDao;
 import edu.matc.entity.Goal;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,74 +20,101 @@ import java.time.LocalDate;
  * @author kmiller
  */
 @WebServlet("/addGoal")
-public class AddGoal  extends HttpServlet {
+public class AddGoal extends HttpServlet {
+
+    private final Logger logger = LogManager.getLogger(this.getClass());
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        Integer userId = (Integer) request.getSession().getAttribute("userId");
+        logger.debug("Received POST request to add a goal");
 
-        if (userId == null) {
+        // retrieve the user from the session
+        User user = (User) request.getSession().getAttribute("user");
+
+        // check whether a user is logged in
+        if (user == null) {
+            logger.warn("Unauthenticated user attempted to add a goal");
             response.sendRedirect(request.getContextPath() + "/logIn");
             return;
         }
 
-        //retrieving the submitted info
+        // retrieving the submitted info
         String goalType = request.getParameter("goalType");
         String target = request.getParameter("target");
         String startDate = request.getParameter("startDate");
         String endDate = request.getParameter("endDate");
 
-        //create goal object
-        Goal goal = new Goal();
+        // declare goal object
+        Goal goal;
 
         try {
 
-            //Assigning the values
-            goal.setGoalType(goalType);
-            goal.setTarget(Double.parseDouble(target));
-            goal.setStartDate(LocalDate.parse(startDate));
-            goal.setEndDate(LocalDate.parse(endDate));
+            // create goal object and establish relationship with user
+            goal = new Goal(
+                    goalType,
+                    Double.parseDouble(target),
+                    LocalDate.parse(startDate),
+                    LocalDate.parse(endDate),
+                    user
+            );
 
-            //validation
+            // validation
             if (goalType == null || goalType.trim().isEmpty()) {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Please select a goal type.");
+                logger.warn("No goal type provided");
+
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "Please select a goal type.");
                 return;
             }
 
             if (goal.getTarget() <= 0 || !Double.isFinite(goal.getTarget())) {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Goal target must be greater than zero.");
+                logger.warn("Invalid goal target");
+
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "Goal target must be greater than zero.");
                 return;
             }
 
             if (goal.getEndDate().isBefore(goal.getStartDate())) {
-                response.sendError(HttpServletResponse.SC_BAD_REQUEST, "End date cannot be before start date.");
+                logger.warn("Goal end date is before start date");
+
+                response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                        "End date cannot be before start date.");
                 return;
             }
 
         } catch (RuntimeException exception) {
-            response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Please enter a valid target and dates.");
+
+            logger.warn("Invalid goal information submitted");
+
+            response.sendError(HttpServletResponse.SC_BAD_REQUEST,
+                    "Please enter a valid target and dates.");
             return;
         }
 
-        //retrieve user with associated primary key
-        GenericDao<User> userDao = new GenericDao<>(User.class);
-        User user = userDao.getById(userId);
+        // inserting the goal
+        GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
+        goalDao.insert(goal);
 
-        if (user == null) {
+        // retrieve the updated user from the database
+        GenericDao<User> userDao = new GenericDao<>(User.class);
+        User updatedUser = userDao.getById(user.getId());
+
+        // invalidate the session if the user no longer exists
+        if (updatedUser == null) {
+            logger.warn("Unable to retrieve updated user");
             request.getSession().invalidate();
             response.sendRedirect(request.getContextPath() + "/logIn");
             return;
         }
 
-        //establishing relationship
-        user.addGoal(goal);
+        // refresh the session with the updated user information
+        request.getSession().setAttribute("user", updatedUser);
 
-        //inserting the goal
-        GenericDao<Goal> goalDao = new GenericDao<>(Goal.class);
-        goalDao.insert(goal);
+        logger.debug("User session refreshed after adding goal");
 
-        //redirect to viewGoals servlet
-        response.sendRedirect("viewGoals");
+        // redirect to viewGoals servlet
+        response.sendRedirect(request.getContextPath() + "/viewGoals");
     }
 }

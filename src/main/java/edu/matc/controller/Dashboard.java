@@ -6,7 +6,6 @@ import edu.matc.entity.PostalCodesItem;
 import edu.matc.persistence.LocationDao;
 import edu.matc.entity.User;
 import edu.matc.entity.Weather;
-import edu.matc.persistence.GenericDao;
 import edu.matc.persistence.WeatherDao;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -25,43 +24,37 @@ import java.util.Properties;
  * @author kmiller
  */
 @WebServlet("/dashboard")
-public class Dashboard  extends HttpServlet {
+public class Dashboard extends HttpServlet {
 
     private final Logger logger = LogManager.getLogger(this.getClass());
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
 
-        //check whether a user is logged in
-        Integer userId = (Integer)req.getSession().getAttribute("userId");
+        logger.debug("Received GET request for dashboard");
 
-        if (userId == null){
-            resp.sendRedirect(req.getContextPath()+"/logIn");
-            return;
-        }
+        // retrieve the user from the session
+        User user = (User) req.getSession().getAttribute("user");
 
-
-        // retrieve the user from db
-        GenericDao<User> userDao = new GenericDao<>(User.class);
-        User user = userDao.getById(userId);
-
-        // if user doesn't exist redirect to login
+        // check whether a user is logged in
         if (user == null) {
-            req.getSession().invalidate();
-            resp.sendRedirect(req.getContextPath()+"/logIn");
+            logger.debug("Unauthenticated user redirected to login");
+            resp.sendRedirect(req.getContextPath() + "/logIn");
             return;
         }
+
+        logger.debug("Retrieved user from session with ID: {}", user.getId());
 
         // pass user object to jsp
         req.setAttribute("user", user);
 
-        //retrieve zip code from index form
+        // retrieve zip code from index form
         String zipCode = req.getParameter("zipCode");
 
-        //retrieve api configs
-        Properties locationProperties = (Properties)req.getServletContext().getAttribute("geonamesProperties");
+        // retrieve api configs
+        Properties locationProperties = (Properties) req.getServletContext().getAttribute("geonamesProperties");
 
-        Properties weatherProperties = (Properties)req.getServletContext().getAttribute("weatherProperties");
+        Properties weatherProperties = (Properties) req.getServletContext().getAttribute("weatherProperties");
 
         // create API DAO objects
         LocationDao locationDao = new LocationDao(locationProperties.getProperty("geonames.api.url"), locationProperties.getProperty("geonames.username"));
@@ -69,12 +62,15 @@ public class Dashboard  extends HttpServlet {
 
         // check whether a zip code was provided
         if (zipCode != null && !zipCode.trim().isEmpty()) {
+
+            logger.debug("Retrieving location and weather information");
+
             try {
                 Response locationResponse = locationDao.getLocation(zipCode);
 
                 if (locationResponse.getPostalCodes() != null && !locationResponse.getPostalCodes().isEmpty()) {
 
-                    //extract lat and long
+                    // extract lat and long
                     PostalCodesItem location = locationResponse.getPostalCodes().get(0);
 
                     double latitude = location.getLat();
@@ -86,9 +82,14 @@ public class Dashboard  extends HttpServlet {
                     // make weather available to the jsp
                     req.setAttribute("weather", weather);
                     req.setAttribute("location", location);
+
+                    logger.debug("Weather information retrieved successfully");
+
                 } else {
+                    logger.debug("No location found for provided ZIP code");
                     req.setAttribute("weatherError", "No location found for that ZIP code.");
                 }
+
             } catch (WebApplicationException e) {
                 logger.error("Weather service HTTP error", e);
                 req.setAttribute("weatherError", "The weather service is currently unavailable. Please try again later.");
@@ -104,6 +105,8 @@ public class Dashboard  extends HttpServlet {
 
         }
 
+        // forward the request to the jsp
+        logger.debug("Forwarding request to index.jsp");
         req.getRequestDispatcher("index.jsp").forward(req, resp);
     }
 }
