@@ -28,7 +28,7 @@
                     <a href="addGoal.jsp" class="nav-link mm-nav-link">Add Goal</a>
 
                     <c:choose>
-                        <c:when test="${not empty sessionScope.userId}">
+                        <c:when test="${not empty sessionScope.user}">
                             <form action="${pageContext.request.contextPath}/logout" method="post" class="m-0">
                                 <button type="submit" class="btn btn-outline-light">Log Out</button>
                             </form>

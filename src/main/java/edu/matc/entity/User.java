@@ -260,6 +260,24 @@ public class User {
     }
 
     /**
+     * Retrieves a run associated with this user by its ID.
+     *
+     * @param id the ID of the run
+     * @return the matching run, or null if not found
+     */
+    public Run getRunById(int id) {
+
+        for (Run run : runs) {
+            if (run.getId() == id) {
+                return run;
+            }
+        }
+
+        return null;
+    }
+
+
+    /**
      * Compares this user to another object for equality.
      *
      * @param o object to compare

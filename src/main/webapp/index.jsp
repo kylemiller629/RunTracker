@@ -12,7 +12,7 @@
 
     <main class="container my-5">
     <c:choose>
-        <c:when test="${not empty sessionScope.userId}">
+        <c:when test="${not empty sessionScope.user}">
         <div class="mb-4">
             <h2 class="fw-bold">Every Mile Counts.</h2>
             <p class="text-muted">Track your progress. Push your limits.</p>
