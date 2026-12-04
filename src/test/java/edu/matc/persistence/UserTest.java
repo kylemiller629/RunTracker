@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class UserTest {
 
@@ -66,4 +66,45 @@ public class UserTest {
         assertEquals(10.0, actual.get(0).getProgress());
         assertEquals(50.0, actual.get(0).getPercentage());
     }
+
+    /**
+     * Verify that a run can be retrieved by its ID.
+     */
+    @Test
+    void getRunByIdSuccess() {
+
+        User user = new User();
+
+        Run run = new Run(LocalDate.of(2026, 12, 1), 3.0, 30, "Morning run", user);
+
+        run.setId(1);
+
+        user.addRun(run);
+
+        Run retrievedRun = user.getRunById(1);
+
+        assertNotNull(retrievedRun);
+        assertEquals(run, retrievedRun);
+    }
+
+    /**
+     * Verify that null is returned when a run ID does not exist.
+     */
+    @Test
+    void getRunByIdNotFound() {
+
+        User user = new User();
+
+        Run run = new Run(LocalDate.of(2026, 12, 1), 3.0, 30, "Morning run", user);
+
+        run.setId(1);
+
+        user.addRun(run);
+
+        Run retrievedRun = user.getRunById(99);
+
+        assertNull(retrievedRun);
+    }
+
+
 }
