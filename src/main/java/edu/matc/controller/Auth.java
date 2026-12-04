@@ -13,7 +13,6 @@ import org.apache.commons.io.*;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -83,8 +82,7 @@ public class Auth extends HttpServlet {
         String userName = null;
 
         if (authCode == null) {
-            RequestDispatcher dispatcher = req.getRequestDispatcher("/error.jsp");
-            dispatcher.forward(req, resp);
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
             return;
         } else {
             HttpRequest authRequest = buildAuthRequest(authCode);
@@ -116,18 +114,15 @@ public class Auth extends HttpServlet {
 
             } catch (IOException e) {
                 logger.error("Error getting or validating the token: " + e.getMessage(), e);
-                RequestDispatcher dispatcher = req.getRequestDispatcher("/error.jsp");
-                dispatcher.forward(req, resp);
+                resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 return;
             } catch (InterruptedException e) {
                 logger.error("Error getting token from Cognito oauth url " + e.getMessage(), e);
-                RequestDispatcher dispatcher = req.getRequestDispatcher("/error.jsp");
-                dispatcher.forward(req, resp);
+                resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 return;
             } catch (RuntimeException e) {
                 logger.error("Authentication failed: " + e.getMessage(), e);
-                RequestDispatcher dispatcher = req.getRequestDispatcher("/error.jsp");
-                dispatcher.forward(req, resp);
+                resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
                 return;
             }
         }
