@@ -106,5 +106,68 @@ public class UserTest {
         assertNull(retrievedRun);
     }
 
+    /**
+     * Verify that only runs matching the specified date are returned.
+     */
+    @Test
+    void getRunsByDateSuccess() {
+
+        User user = new User();
+
+        LocalDate searchDate = LocalDate.of(2026, 12, 1);
+
+        Run run1 = new Run(searchDate, 3.0, 30, "Morning run", user);
+
+        Run run2 = new Run(searchDate, 2.0, 20, "Evening run", user);
+
+        Run run3 = new Run(LocalDate.of(2026, 12, 2), 5.0, 50, "Afternoon run", user);
+
+        run1.setId(1);
+        run2.setId(2);
+        run3.setId(3);
+
+        user.addRun(run1);
+        user.addRun(run2);
+        user.addRun(run3);
+
+        List<Run> filteredRuns = user.getRunsByDate(searchDate);
+
+        assertEquals(2, filteredRuns.size());
+        assertTrue(filteredRuns.contains(run1));
+        assertTrue(filteredRuns.contains(run2));
+        assertFalse(filteredRuns.contains(run3));
+    }
+
+    /**
+     * Verify that an empty list is returned when no runs match the date.
+     */
+    @Test
+    void getRunsByDateNoMatches() {
+
+        User user = new User();
+
+        Run run = new Run(LocalDate.of(2026, 12, 1), 3.0, 30, "Morning run", user);
+
+        user.addRun(run);
+
+        List<Run> filteredRuns = user.getRunsByDate(LocalDate.of(2026, 12, 5));
+
+        assertTrue(filteredRuns.isEmpty());
+    }
+
+    /**
+     * Verify that an empty list is returned when the user has no runs.
+     */
+    @Test
+    void getRunsByDateEmptyCollection() {
+
+        User user = new User();
+
+        List<Run> filteredRuns = user.getRunsByDate(LocalDate.of(2026, 12, 1));
+
+        assertTrue(filteredRuns.isEmpty());
+    }
+
+
 
 }
