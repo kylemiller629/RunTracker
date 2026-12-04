@@ -6,7 +6,7 @@
 
         <div class="container">
 
-            <a href="home" class="navbar-brand mm-brand">MileMarker</a>
+            <a href="${pageContext.request.contextPath}/home" class="navbar-brand mm-brand">MileMarker</a>
 
             <button class="navbar-toggler" type="button"
                     data-bs-toggle="collapse"
@@ -21,11 +21,11 @@
 
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
 
-                    <a href="home" class="nav-link mm-nav-link">Home</a>
-                    <a href="viewRuns" class="nav-link mm-nav-link">Runs</a>
-                    <a href="addRun.jsp" class="nav-link mm-nav-link">Add Run</a>
-                    <a href="viewGoals" class="nav-link mm-nav-link">My Goals</a>
-                    <a href="addGoal.jsp" class="nav-link mm-nav-link">Add Goal</a>
+                    <a href="${pageContext.request.contextPath}/home" class="nav-link mm-nav-link">Home</a>
+                    <a href="${pageContext.request.contextPath}/viewRuns" class="nav-link mm-nav-link">Runs</a>
+                    <a href="${pageContext.request.contextPath}/addRun.jsp" class="nav-link mm-nav-link">Add Run</a>
+                    <a href="${pageContext.request.contextPath}/viewGoals" class="nav-link mm-nav-link">My Goals</a>
+                    <a href="${pageContext.request.contextPath}/addGoal.jsp" class="nav-link mm-nav-link">Add Goal</a>
 
                     <c:choose>
                         <c:when test="${not empty sessionScope.user}">
@@ -35,7 +35,7 @@
                         </c:when>
 
                         <c:otherwise>
-                            <a href="logIn" class="btn btn-primary">Log In</a>
+                            <a href="${pageContext.request.contextPath}/logIn" class="btn btn-primary">Log In</a>
                         </c:otherwise>
                     </c:choose>
 
