@@ -2,6 +2,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <c:set var="pageTitle" value="Add Goal" scope="request" />
 
+<!DOCTYPE html>
 <html>
 
 <c:import url="head.jsp" />

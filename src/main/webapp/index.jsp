@@ -2,6 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <c:set var="pageTitle" value="Home" scope="request" />
 
+<!DOCTYPE html>
 <html>
 
 <c:import url="head.jsp" />

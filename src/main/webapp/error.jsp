@@ -4,6 +4,7 @@
 <c:set var="pageTitle" value="Error" scope="request" />
 <c:set var="statusCode" value="${requestScope['javax.servlet.error.status_code']}" />
 
+<!DOCTYPE html>
 <html>
 
 <c:import url="/head.jsp" />
