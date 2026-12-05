@@ -2,7 +2,7 @@
 
 <header class="mm-navbar mb-4">
 
-    <nav class="navbar navbar-expand-lg" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg">
 
         <div class="container">
 

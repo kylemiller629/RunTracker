@@ -50,11 +50,9 @@ body {
     color: var(--mm-text);
     border: 1px solid var(--mm-border);
     border-radius: 12px;
-}
-
-.card {
     transition: border-color 0.2s, transform 0.2s;
 }
+
 
 .card:hover {
     border-color: #3b82f6;
@@ -80,12 +78,10 @@ h1, h2, h3, h4, h5 {
 
 .btn-primary:hover {
     box-shadow: 0 0 15px rgba(59, 130, 246);
-}
-
-.btn-primary:hover {
     background-color: #2563eb;
     border-color: #2563eb;
 }
+
 
 /* Tables */
 .table {

@@ -9,7 +9,7 @@
 
 <c:import url="/head.jsp" />
 
-<body data-bs-theme="dark">
+<body>
 
 <c:import url="/header.jsp" />
 
