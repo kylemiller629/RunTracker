@@ -1,5 +1,7 @@
 package edu.matc.persistence;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.Metadata;
 import org.hibernate.boot.MetadataSources;
@@ -14,6 +16,8 @@ import org.hibernate.boot.registry.StandardServiceRegistryBuilder;
  */
 public class SessionFactoryProvider {
 
+    private static final Logger logger = LogManager.getLogger(SessionFactoryProvider.class);
+
     private static SessionFactory sessionFactory;
     private static StandardServiceRegistry registry;
 
@@ -21,6 +25,8 @@ public class SessionFactoryProvider {
      * Create session factory.
      */
     public static void createSessionFactory() {
+
+        logger.info("Creating Hibernate SessionFactory");
 
         // Create registry
         registry = new StandardServiceRegistryBuilder().configure().build();
@@ -33,6 +39,8 @@ public class SessionFactoryProvider {
 
         // Create SessionFactory
         sessionFactory = metadata.getSessionFactoryBuilder().build();
+
+        logger.info("Created Hibernate SessionFactory");
     }
 
     /**
