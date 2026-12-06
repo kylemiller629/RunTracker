@@ -10,7 +10,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Unit tests for the User entity.
+ * Verifies distance calculations, goal progress, run retrieval, date filtering, and relationships between users, runs, and goals.
+ *
+ * @author kmiller
+ */
 public class UserTest {
 
     private User user;
@@ -19,6 +24,9 @@ public class UserTest {
     private Run run3;
     private Goal goal;
 
+    /**
+     * Initializes a sample user, three runs, and a goal before each test.
+     */
     @BeforeEach
     void setUp() {
         user = new User("Test", "USer", "testUser");
@@ -31,7 +39,7 @@ public class UserTest {
 
 
     /**
-     * Tests calculating the total distance of a user's run
+     * Tests calculating the total distance of a user's runs.
      */
     @Test
     void calculateTotalDistance() {

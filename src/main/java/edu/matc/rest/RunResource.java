@@ -9,7 +9,11 @@ import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.Response;
 import java.util.List;
-
+/**
+ * REST resource that provides access to run data.
+ *
+ * @author kmiller
+ */
 @Path("/runs")
 public class RunResource {
 

@@ -10,14 +10,20 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Tests database operations for the Goal entity using GenericDao.
+ * Verifies CRUD operations and relationships between goals and users.
+ *
+ * @author kmiller
+ */
 class GoalDaoTest {
 
     GenericDao<Goal> goalDao;
     GenericDao<User> userDao;
 
     /**
-     * Resets the database before each test
+     * Resets the test database and initializes the Goal and User
+     * DAOs before each test.
      */
     @BeforeEach
     void setUp() {

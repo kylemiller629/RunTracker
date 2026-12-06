@@ -9,11 +9,19 @@ import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+/**
+ * Unit tests for the Run entity.
+ * Verifies pace calculations, rounding, formatting, and handling of invalid distances and durations.
+ *
+ * @author kmiller
+ */
 public class RunTest {
 
     private Run run;
 
+    /**
+     * Initializes a sample run and its associated user before each test.
+     */
     @BeforeEach
     void setUp() {
 
@@ -34,15 +42,6 @@ public class RunTest {
      */
     @Test
     void calculatePace() {
-        User user = new User("Kyle", "M", "test");
-
-        Run run = new Run(
-                LocalDate.of(2026, 11, 15),
-                3.0,
-                30,
-                "Morning run",
-                user
-        );
 
         String actual = run.getPace();
 
@@ -50,19 +49,12 @@ public class RunTest {
     }
 
     /**
-     * Tests calculating pace with an invalid distance
+     * Tests calculating pace with a distance of zero.
      */
     @Test
     void calculatePaceWithZeroDistance() {
 
-        User user = new User("Kyle", "M", "test");
-        Run run = new Run(
-                LocalDate.of(2026, 11, 15),
-                0.0,
-                30,
-                "Morning run",
-                user
-        );
+        run.setDistance(0.0);
 
         String actual = run.getPace();
 

@@ -11,7 +11,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
+/**
+ * Unit tests for the Goal entity.
+ * Verifies progress calculations, completion percentages,
+ * date boundaries, and edge cases.
+ *
+ * @author kmiller
+ */
 public class GoalTest {
 
     private Goal goal;
@@ -19,6 +25,9 @@ public class GoalTest {
     private Run run2;
     private List<Run> runs;
 
+    /**
+     * Initializes a goal and sample runs before each test.
+     */
     @BeforeEach
     void setUp() {
 

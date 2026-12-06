@@ -17,11 +17,20 @@ class WeatherDaoTest {
 
     private WeatherDao dao;
 
+    /**
+     * Initializes the WeatherDao before each test.
+     */
     @BeforeEach
     void setUp() {
         dao = new WeatherDao("https://api.open-meteo.com/v1/forecast");
     }
 
+    /**
+     * Tests retrieving weather data for valid coordinates.
+     * Verifies location, temperature, wind speed, and measurement units.
+     *
+     * @throws Exception if an error occurs while retrieving weather data
+     */
     @Test
     void getWeatherSuccess()  throws Exception {
 
@@ -49,7 +58,7 @@ class WeatherDaoTest {
     }
 
     /**
-     * Tests retrieving weather with invalid coordinates.
+     * Tests that invalid coordinates result in a WebApplicationException.
      */
     @Test
     void getWeatherInvalidCoordinates() {

@@ -19,6 +19,12 @@ class LocationDaoTest {
 
     private LocationDao dao;
 
+    /**
+     * Loads GeoNames configuration properties and initializes
+     * the LocationDao before each test.
+     *
+     * @throws Exception if an error occurs during setup
+     */
     @BeforeEach
     void setUp() throws Exception {
 

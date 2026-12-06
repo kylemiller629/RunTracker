@@ -11,7 +11,12 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Tests database operations for the User entity using GenericDao.
+ * Verifies CRUD operations, username searches, entity relationships, and cascading insert and delete operations for runs and goals.
+ *
+ * @author kmiller
+ */
 class UserDaoTest {
 
     GenericDao<User> userDao;
@@ -19,7 +24,8 @@ class UserDaoTest {
     GenericDao<Goal> goalDao;
 
     /**
-     * Resets the database before each test
+     * Resets the test database and initializes the User, Run,
+     * and Goal DAOs before each test.
      */
     @BeforeEach
     void setUp() {

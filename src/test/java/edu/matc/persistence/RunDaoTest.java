@@ -10,14 +10,20 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+/**
+ * Tests database operations for the Run entity using GenericDao.
+ * Verifies CRUD operations, property-based searches, and relationships between runs and users.
+ *
+ * @author kmiller
+ */
 class RunDaoTest {
 
     GenericDao<Run> runDao;
     GenericDao<User> userDao;
 
     /**
-     * Resets the database before each test
+     * Resets the test database and initializes the Run and User DAOs before each test.
+     *
      */
     @BeforeEach
     void setUp() {
