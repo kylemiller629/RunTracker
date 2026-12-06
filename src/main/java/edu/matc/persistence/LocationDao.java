@@ -3,14 +3,12 @@ package edu.matc.persistence;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import edu.matc.entity.Response;
-import edu.matc.util.PropertiesLoader;
 
 import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.client.Client;
 import javax.ws.rs.client.ClientBuilder;
 import javax.ws.rs.client.WebTarget;
 import javax.ws.rs.core.MediaType;
-import java.util.Properties;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -51,7 +49,7 @@ public class LocationDao {
 
             Response location = mapper.readValue(response, Response.class);
 
-            logger.info("Succesffuly retrieved location");
+            logger.info("Successfully retrieved location");
 
             return location;
 
