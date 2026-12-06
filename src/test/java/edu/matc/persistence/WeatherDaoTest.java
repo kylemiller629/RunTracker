@@ -1,17 +1,30 @@
 package edu.matc.persistence;
 
 import edu.matc.entity.Weather;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import javax.ws.rs.WebApplicationException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * Tests retrieving weather data from Open-Meteo API
+ *
+ * @author kmiller
+ */
 class WeatherDaoTest {
+
+    private WeatherDao dao;
+
+    @BeforeEach
+    void setUp() {
+        dao = new WeatherDao("https://api.open-meteo.com/v1/forecast");
+    }
 
     @Test
     void getWeatherSuccess()  throws Exception {
-        WeatherDao dao = new WeatherDao(
-                "https://api.open-meteo.com/v1/forecast"
-        );
+
         Weather weather = dao.getWeather(43.07, -89.40);
 
         assertNotNull(weather);
@@ -33,5 +46,16 @@ class WeatherDaoTest {
         assertEquals("°F", weather.getCurrentUnits().getTemperature2m());
         assertEquals("mp/h", weather.getCurrentUnits().getWindSpeed10m());
 
+    }
+
+    /**
+     * Tests retrieving weather with invalid coordinates.
+     */
+    @Test
+    void getWeatherInvalidCoordinates() {
+
+        assertThrows(WebApplicationException.class, () -> {
+            dao.getWeather(100.0, -89.40);
+        });
     }
 }
