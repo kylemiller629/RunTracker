@@ -65,4 +65,128 @@ public class GoalTest {
 
         assertEquals(50.0, actual, 0.001);
     }
+
+    /**
+     * Tests calculating progress when the user has no runs
+     */
+    @Test
+    void calculateProgressNoRuns() {
+
+        runs.clear();
+
+        double actual = goal.calculateProgress(runs);
+
+        assertEquals(0.0, actual, 0.001);
+    }
+
+    /**
+     * Tests excluding a run before the goal's start date
+     */
+    @Test
+    void calculateProgressBeforeStartDate() {
+
+        run1.setRunDate(goal.getStartDate().minusDays(1));
+
+        double actual = goal.calculateProgress(runs);
+
+        assertEquals(3.0, actual, 0.001);
+    }
+
+    /**
+     * Tests excluding a run after the goal's end date
+     */
+    @Test
+    void calculateProgressAfterEndDate() {
+
+        run1.setRunDate(goal.getEndDate().plusDays(1));
+
+        double actual = goal.calculateProgress(runs);
+
+        assertEquals(3.0, actual, 0.001);
+    }
+
+    /**
+     * Tests including a run on the goal's start date
+     */
+    @Test
+    void calculateProgressOnStartDate() {
+
+        run1.setRunDate(goal.getStartDate());
+
+        double actual = goal.calculateProgress(runs);
+
+        assertEquals(8.0, actual, 0.001);
+    }
+
+    /**
+     * Tests including a run on the goal's end date
+     */
+    @Test
+    void calculateProgressOnEndDate() {
+
+        run1.setRunDate(goal.getEndDate());
+
+        double actual = goal.calculateProgress(runs);
+
+        assertEquals(8.0, actual, 0.001);
+    }
+
+    /**
+     * Tests calculating the percentage when a goal is completed
+     */
+    @Test
+    void calculatePercentageCompleted() {
+
+        double actual = goal.calculatePercentage(15.0);
+
+        assertEquals(100.0, actual, 0.001);
+    }
+
+    /**
+     * Tests calculating the percentage when a goal is exceeded
+     */
+    @Test
+    void calculatePercentageExceeded() {
+
+        double actual = goal.calculatePercentage(18.0);
+
+        assertEquals(120.0, actual, 0.001);
+    }
+
+    /**
+     * Tests rounding the percentage to one decimal place
+     */
+    @Test
+    void calculatePercentageRounding() {
+
+        double actual = goal.calculatePercentage(8.0);
+
+        assertEquals(53.3, actual, 0.001);
+    }
+
+    /**
+     * Tests calculating the percentage with a target of zero
+     */
+    @Test
+    void calculatePercentageZeroTarget() {
+
+        goal.setTarget(0.0);
+
+        double actual = goal.calculatePercentage(8.0);
+
+        assertEquals(0.0, actual, 0.001);
+    }
+
+    /**
+     * Tests calculating the percentage with a negative target
+     */
+    @Test
+    void calculatePercentageNegativeTarget() {
+
+        goal.setTarget(-5.0);
+
+        double actual = goal.calculatePercentage(8.0);
+
+        assertEquals(0.0, actual, 0.001);
+    }
 }
