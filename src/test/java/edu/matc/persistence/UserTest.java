@@ -188,6 +188,172 @@ public class UserTest {
         assertTrue(filteredRuns.isEmpty());
     }
 
+    /**
+     * Tests adding a run to a user
+     */
+    @Test
+    void addRunSuccess() {
 
+        user.addRun(run1);
 
+        assertEquals(1, user.getRuns().size());
+        assertTrue(user.getRuns().contains(run1));
+        assertEquals(user, run1.getUser());
+    }
+
+    /**
+     * Tests removing a run from a user
+     */
+    @Test
+    void removeRunSuccess() {
+
+        user.addRun(run1);
+        user.removeRun(run1);
+
+        assertTrue(user.getRuns().isEmpty());
+        assertNull(run1.getUser());
+    }
+
+    /**
+     * Tests adding a goal to a user
+     */
+    @Test
+    void addGoalSuccess() {
+
+        user.addGoal(goal);
+
+        assertEquals(1, user.getGoals().size());
+        assertTrue(user.getGoals().contains(goal));
+        assertEquals(user, goal.getUser());
+    }
+
+    /**
+     * Tests removing a goal from a user
+     */
+    @Test
+    void removeGoalSuccess() {
+
+        user.addGoal(goal);
+        user.removeGoal(goal);
+
+        assertTrue(user.getGoals().isEmpty());
+        assertNull(goal.getUser());
+    }
+
+    /**
+     * Tests calculating total distance when a user has no runs
+     */
+    @Test
+    void calculateTotalDistanceNoRuns() {
+
+        double actual = user.calculateTotalDistance();
+
+        assertEquals(0.0, actual, 0.001);
+    }
+
+    /**
+     * Tests rounding total distance to two decimal places
+     */
+    @Test
+    void getTotalDistanceRounding() {
+
+        run1.setDistance(3.456);
+        run2.setDistance(2.123);
+
+        user.addRun(run1);
+        user.addRun(run2);
+
+        double actual = user.getTotalDistance();
+
+        assertEquals(5.58, actual, 0.001);
+    }
+
+    /**
+     * Tests retrieving recent runs when a user has no runs
+     */
+    @Test
+    void getRecentRunsEmptyCollection() {
+
+        List<Run> actual = user.getRecentRuns();
+
+        assertTrue(actual.isEmpty());
+    }
+
+    /**
+     * Tests retrieving recent runs when a user has fewer than five runs
+     */
+    @Test
+    void getRecentRunsFewerThanFive() {
+
+        user.addRun(run1);
+        user.addRun(run2);
+
+        List<Run> actual = user.getRecentRuns();
+
+        assertEquals(2, actual.size());
+    }
+
+    /**
+     * Tests limiting recent runs to five
+     */
+    @Test
+    void getRecentRunsMoreThanFive() {
+
+        for (int i = 0; i < 6; i++) {
+
+            Run run = new Run();
+            run.setId(i + 1);
+
+            user.addRun(run);
+        }
+
+        List<Run> actual = user.getRecentRuns();
+
+        assertEquals(5, actual.size());
+        assertEquals(1, actual.get(0).getId());
+        assertEquals(5, actual.get(4).getId());
+    }
+
+    /**
+     * Tests retrieving a run when the user has no runs
+     */
+    @Test
+    void getRunByIdEmptyCollection() {
+
+        Run actual = user.getRunById(1);
+
+        assertNull(actual);
+    }
+
+    /**
+     * Tests retrieving goal progress when a user has no goals
+     */
+    @Test
+    void getGoalProgressListNoGoals() {
+
+        List<GoalProgress> actual = user.getGoalProgressList();
+
+        assertTrue(actual.isEmpty());
+    }
+
+    /**
+     * Tests retrieving goal progress when a user has no runs
+     */
+    @Test
+    void getGoalProgressListNoRuns() {
+
+        goal.setGoalType("Weekly Distance");
+        goal.setTarget(20.0);
+        goal.setStartDate(LocalDate.of(2026, 10, 12));
+        goal.setEndDate(LocalDate.of(2026, 10, 18));
+
+        user.addGoal(goal);
+
+        List<GoalProgress> actual = user.getGoalProgressList();
+
+        assertEquals(1, actual.size());
+        assertEquals(goal, actual.get(0).getGoal());
+        assertEquals(0.0, actual.get(0).getProgress());
+        assertEquals(0.0, actual.get(0).getPercentage());
+    }
 }
